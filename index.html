@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>[TU NOMBRE] — Portafolio</title>
+  <meta name="description" content="Portafolio de [TU NOMBRE], [TU ROL].">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="nav">
+    <a href="#inicio" class="logo">[TU NOMBRE]</a>
+    <nav>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="inicio" class="hero">
+      <p class="eyebrow">Hola, soy</p>
+      <h1>[TU NOMBRE]</h1>
+      <h2>[TU ROL, p. ej. Desarrollador Frontend]</h2>
+      <p>[Una o dos frases: qué construyes y qué buscas. Ej: Construyo apps web, móviles y de escritorio con React. Busco mi primera oportunidad como desarrollador.]</p>
+      <div class="actions">
+        <a class="btn primary" href="cv.pdf" download>Descargar CV</a>
+        <a class="btn" href="https://github.com/ZapataSantiago" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="#contacto">Contacto</a>
+      </div>
+    </section>
+
+    <section id="proyectos">
+      <h2 class="section-title">Proyectos</h2>
+      <div id="project-list" class="grid"></div>
+    </section>
+
+    <section id="sobre-mi">
+      <h2 class="section-title">Sobre mí</h2>
+      <p>[Un párrafo sobre ti: cómo empezaste a programar, qué te gusta construir y qué estás aprendiendo ahora.]</p>
+      <ul class="tags">
+        <li>HTML</li><li>CSS</li><li>JavaScript</li><li>React</li><li>React Native</li><li>Electron</li><li>Supabase</li><li>Git</li>
+      </ul>
+    </section>
+
+    <section id="contacto">
+      <h2 class="section-title">Contacto</h2>
+      <p>¿Hablamos? Escríbeme o revisa mi trabajo en estos enlaces.</p>
+      <div class="actions">
+        <a class="btn primary" href="mailto:[TU CORREO]">[TU CORREO]</a>
+        <a class="btn" href="[TU URL DE LINKEDIN]" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/ZapataSantiago" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>© <span id="year"></span> [TU NOMBRE]</footer>
+
+  <script src="projects.js"></script>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
