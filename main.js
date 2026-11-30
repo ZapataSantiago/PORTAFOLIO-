@@ -96,3 +96,33 @@ if (typed && !reduceMotion) {
   };
   setTimeout(tick, 2000);
 }
+
+// ---------- Contacto: correo y WhatsApp ofuscados ----------
+// No están en texto plano en el código: se guardan codificados (XOR + Base64) y se arman solo al hacer clic.
+// Ojo: esto frena a los robots que recolectan correos/números; no es cifrado real (en una web estática no existe).
+const CONTACT_KEY = "sz-portafolio-2026";
+const CONTACT = { email: "GB9bGQEBFQ8SBg0OAAMDAhxBHAhGMAgfFQgKQQ8GAg==", whatsapp: "Rk0eQl1KQFBRX1VZ" };
+const reveal = (b64) => [...atob(b64)].map((c, i) => String.fromCharCode(c.charCodeAt(0) ^ CONTACT_KEY.charCodeAt(i % CONTACT_KEY.length))).join("");
+
+document.addEventListener("click", (e) => {
+  const link = e.target.closest("[data-contact]");
+  if (link) {
+    e.preventDefault();
+    const value = reveal(CONTACT[link.dataset.contact]);
+    if (link.dataset.contact === "whatsapp") {
+      const msg = encodeURIComponent("¡Hola Santiago! Vi tu portafolio y me gustaría hablar contigo.");
+      window.open(`https://wa.me/${value}?text=${msg}`, "_blank", "noopener");
+    } else {
+      location.href = `mailto:${value}`;
+    }
+    return;
+  }
+  const copy = e.target.closest("[data-copy]");
+  if (copy) {
+    const original = copy.textContent;
+    navigator.clipboard?.writeText(reveal(CONTACT[copy.dataset.copy])).then(
+      () => { copy.textContent = "¡Copiado!"; },
+      () => { copy.textContent = "No se pudo copiar"; }
+    ).finally(() => setTimeout(() => (copy.textContent = original), 1800));
+  }
+});
