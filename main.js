@@ -113,7 +113,7 @@ document.addEventListener("click", (e) => {
       const msg = encodeURIComponent("¡Hola Santiago! Vi tu portafolio y me gustaría hablar contigo.");
       window.open(`https://wa.me/${value}?text=${msg}`, "_blank", "noopener");
     } else {
-      location.href = `mailto:${value}`;
+      showEmail(value);
     }
     return;
   }
@@ -126,3 +126,41 @@ document.addEventListener("click", (e) => {
     ).finally(() => setTimeout(() => (copy.textContent = original), 1800));
   }
 });
+
+// Aviso con el correo para copiarlo (se crea al primer clic; el correo solo existe en pantalla mientras está abierto)
+const copyText = (text, onDone) => {
+  const ok = () => onDone(true), fail = () => onDone(false);
+  if (navigator.clipboard?.writeText) navigator.clipboard.writeText(text).then(ok, fail);
+  else fail();
+};
+function showEmail(email) {
+  let d = document.querySelector(".mail-dialog");
+  if (!d) {
+    d = document.createElement("dialog");
+    d.className = "mail-dialog";
+    d.setAttribute("aria-labelledby", "md-title");
+    d.innerHTML = `
+      <button type="button" class="md-x" aria-label="Cerrar">×</button>
+      <p class="md-kicker">Correo</p>
+      <h2 id="md-title">¡Escríbeme!</h2>
+      <p class="md-sub">Copia mi correo y envíame un mensaje cuando quieras.</p>
+      <div class="md-box"><span class="md-email"></span><button type="button" class="md-copy" autofocus>Copiar</button></div>
+      <a class="md-open" href="#">Abrir en mi app de correo</a>`;
+    document.body.appendChild(d);
+    d.querySelector(".md-x").addEventListener("click", () => d.close());
+    d.addEventListener("click", (e) => { if (e.target === d) d.close(); }); // clic fuera del aviso
+    d.addEventListener("close", () => { d.querySelector(".md-email").textContent = ""; });
+    d.querySelector(".md-copy").addEventListener("click", (e) => {
+      const btn = e.currentTarget, email = d.querySelector(".md-email");
+      copyText(email.textContent, (done) => {
+        if (!done) getSelection().selectAllChildren(email); // si el navegador no deja copiar, queda seleccionado
+        btn.textContent = done ? "¡Copiado!" : "Selecciónalo";
+        btn.classList.toggle("ok", done);
+        setTimeout(() => { btn.textContent = "Copiar"; btn.classList.remove("ok"); }, 1800);
+      });
+    });
+  }
+  d.querySelector(".md-email").textContent = email;
+  d.querySelector(".md-open").href = `mailto:${email}`;
+  d.showModal();
+}
