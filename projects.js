@@ -11,9 +11,18 @@ const PROJECTS = [
     image: "",
     mockup: "planner",
     icon: "img/planner-icon.png",
-    problem: "Organizador local que reúne tareas, calendario, tablero kanban, hábitos, estudio y finanzas en una sola app.",
-    tech: ["Electron", "React", "FullCalendar", "ExcelJS"],
-    learned: "[ESCRIBE AQUÍ: lo más difícil o lo que aprendiste]",
+    problem: "Tareas, calendario, kanban, hábitos, estudio y finanzas en una app de Windows, con Gabo, un asistente que entiende frases en español colombiano. 100 % sin internet.",
+    tech: ["Electron", "React 19", "TypeScript", "SQLite", "FullCalendar", "three.js", "ExcelJS"],
+    learned: "Que Gabo entendiera «mañana a las 3» o «después del puente» sin IA, calculando los festivos de Colombia y corrigiendo errores de tipeo.",
+    // Lo que aprendí por tecnología: [tecnología, frase corta]. Si existe, reemplaza las etiquetas de "tech".
+    lessons: [
+      ["Electron", "IPC seguro e instalador"],
+      ["React + TS", "Interfaz grande por módulos"],
+      ["SQLite", "Migraciones y respaldos"],
+      ["FullCalendar", "Vistas y arrastrar eventos"],
+      ["three.js", "Piezas 3D interactivas"],
+      ["Pruebas", "~180 pruebas automáticas"],
+    ],
     demo: "",
   },
 ];
@@ -99,7 +108,12 @@ document.getElementById("project-list").innerHTML = PROJECTS.map((p, i) => `
         <p>${esc(p.problem)}</p>
         <p class="learned"><strong>Reto:</strong> ${esc(p.learned)}</p>
       </div>
-      <ul class="tags">${p.tech.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
+      ${p.lessons?.length ? `
+      <div class="lessons">
+        <h4>Lo que aprendí</h4>
+        <ul>${p.lessons.map(([t, text]) => `<li><strong>${esc(t)}</strong><span>${esc(text)}</span></li>`).join("")}</ul>
+      </div>` : `
+      <ul class="tags">${p.tech.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>`}
       <div class="links">
         ${p.demo ? `<a href="${esc(p.demo)}" target="_blank" rel="noopener">${icon("i-external")}Ver demo</a>` : ""}
       </div>

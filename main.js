@@ -13,7 +13,7 @@ const SPRITE = `
     <g class="legs-b"><rect class="body" x="5" y="7" width="1" height="3"/><rect class="body" x="13" y="7" width="1" height="3"/></g>
   </svg>`;
 
-document.querySelectorAll(".perch, .logo-bot").forEach((el) => (el.innerHTML = SPRITE));
+document.querySelectorAll(".perch, .logo-bot, .avatar-bot").forEach((el) => (el.innerHTML = SPRITE));
 
 // Varios muñecos caminando por la parte baja de la pantalla, cada uno a su ritmo
 const layer = document.querySelector(".critters");
@@ -31,7 +31,7 @@ const layer = document.querySelector(".critters");
 
 // Clic en un muñeco: salta
 document.addEventListener("click", (e) => {
-  const bot = e.target.closest(".critter, .perch")?.querySelector(".bot");
+  const bot = e.target.closest(".critter, .perch, .avatar-bot")?.querySelector(".bot");
   if (!bot || reduceMotion) return;
   bot.classList.remove("jump");
   void bot.offsetWidth; // reinicia la animación

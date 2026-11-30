@@ -46,25 +46,58 @@
   <div class="critters" aria-hidden="true"></div>
 
   <main id="main">
-    <section class="page-hero">
-      <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Sobre mí</p>
-      <h1>Hola, soy <span class="gradient">Santiago</span></h1>
-      <p class="lead">Estudiante de Ingeniería de Software · me gradúo en 2029.</p>
-    </section>
+    <!-- Sobre mí en tarjetas (bento): poco texto, se lee de un vistazo -->
+    <section class="bento-wrap">
+      <div class="bento">
+        <article class="b-card b-profile">
+          <figure class="portrait">
+            <img src="img/santiago.webp" alt="Foto de Santiago Zapata" width="150" height="150">
+            <div class="avatar-bot" aria-hidden="true"></div>
+          </figure>
+          <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Sobre mí</p>
+          <h1>Hola, soy <span class="gradient">Santiago</span></h1>
+          <p class="b-role">Desarrollador y QA Tester · Estudiante de Ing. de Software</p>
+          <blockquote class="motto">“Todos los días se aprende algo, incluso de lo que ya aprendí.”</blockquote>
+        </article>
 
-    <section class="reveal">
-      <div class="about">
-        <div class="about-text">
-          <p>[Párrafo 1: cómo empezaste a programar y qué te motivó.]</p>
-          <p>[Párrafo 2: qué te gusta construir, cómo trabajas y qué estás aprendiendo ahora.]</p>
-        </div>
-        <div>
-          <h3 class="mini">// Tecnologías con las que trabajo</h3>
-          <ul class="skills">
-            <li>HTML</li><li>CSS</li><li>JavaScript</li><li>React</li>
-            <li>React Native</li><li>Expo</li><li>Electron</li><li>Supabase</li><li>Git</li><li>GitHub</li>
+        <article class="b-card b-stat">
+          <strong>+1</strong><span>Año como dev y QA Tester</span>
+        </article>
+        <article class="b-card b-stat">
+          <strong>2029</strong><span>Me gradúo</span>
+        </article>
+        <article class="b-card b-stat b-wide">
+          <strong>∞</strong><span>Ganas de aprender y pulir lo que ya sé</span>
+        </article>
+
+        <article class="b-card b-half">
+          <h2 class="mini">// En lo profesional</h2>
+          <ul class="chips">
+            <li>Entiendo antes de programar</li>
+            <li>Pruebo lo que entrego</li>
+            <li>Cumplo lo que prometo</li>
+            <li>Cuido los detalles</li>
+            <li>Trabajo en equipo</li>
           </ul>
-        </div>
+        </article>
+
+        <article class="b-card b-half">
+          <h2 class="mini">// Mis valores</h2>
+          <ul class="chips chips-values">
+            <li>Responsabilidad</li>
+            <li>Honestidad</li>
+            <li>Constancia</li>
+            <li>Respeto</li>
+          </ul>
+        </article>
+
+        <article class="b-card b-full">
+          <h2 class="mini">// Tecnologías con las que trabajo</h2>
+          <ul class="tags stack">
+            <li>HTML</li><li>CSS</li><li>JavaScript</li><li>TypeScript</li><li>React</li><li>React Native</li>
+            <li>Expo</li><li>Electron</li><li>SQLite</li><li>Supabase</li><li>Git</li><li>GitHub</li>
+          </ul>
+        </article>
       </div>
     </section>
 

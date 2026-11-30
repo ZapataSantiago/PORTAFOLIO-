@@ -301,6 +301,25 @@ section { padding: clamp(4.5rem, 10vw, 7.5rem) 0; scroll-margin-top: 5.5rem; }
 .kcard span { height: 5px; border-radius: 3px; background: rgba(184, 173, 158, .35); }
 .kcard span + span { width: 60%; background: rgba(184, 173, 158, .18); }
 
+/* En pantallas anchas la vista previa acompaña el texto al hacer scroll */
+@media (min-width: 901px) {
+  .project { align-items: start; }
+  .project-media { position: sticky; top: 100px; }
+}
+
+/* Lo que aprendí (por tecnología) */
+.lessons { margin-bottom: 1.25rem; }
+.lessons h4 { margin: 0 0 .6rem; font-family: var(--mono); font-size: .8rem; font-weight: 500; color: var(--accent); text-transform: uppercase; letter-spacing: .08em; }
+.lessons ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .5rem; }
+.lessons li {
+  display: grid; gap: .1rem; padding: .55rem .75rem;
+  background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+  transition: border-color .2s;
+}
+.lessons li:hover { border-color: rgba(var(--accent-rgb), .5); }
+.lessons strong { font-family: var(--mono); font-size: .8rem; font-weight: 600; color: var(--accent); }
+.lessons span { font-size: .82rem; color: var(--muted); line-height: 1.35; }
+
 /* Mini Planner interactivo */
 .project:hover .project-media > .planner-demo { transform: none; }
 .planner-demo { max-width: 540px; }
@@ -463,4 +482,62 @@ footer { text-align: center; padding: 2rem 1rem 5.5rem; color: var(--muted); fon
   .critter:nth-child(1) { transform: translateX(10vw); }
   .critter:nth-child(2) { transform: translateX(55vw); }
   .critter:nth-child(3) { transform: translateX(85vw); }
+}
+
+
+/* ---------- Sobre mí en tarjetas (bento) ---------- */
+.bento-wrap { padding-top: 8rem; }
+.bento { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+.b-card {
+  position: relative; overflow: hidden;
+  padding: 1.5rem; border-radius: 20px;
+  background: var(--card); border: 1px solid var(--border);
+  transition: border-color .3s, transform .3s var(--ease);
+}
+.b-card:hover { border-color: rgba(var(--accent-rgb), .45); transform: translateY(-3px); }
+.b-profile {
+  grid-column: span 2; grid-row: span 2;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  background: radial-gradient(500px 260px at 100% 0%, rgba(var(--accent-rgb), .18), transparent 70%), var(--card);
+}
+.b-profile h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1.05; letter-spacing: -.03em; margin: 0; }
+.b-role { margin: .5rem 0 1.25rem; font-family: var(--mono); color: var(--muted); }
+/* Retrato en la tarjeta de perfil, con el muñeco sentado encima */
+.portrait { position: relative; align-self: flex-start; margin: 1.25rem 0 1.5rem; width: 150px; }
+.b-profile .eyebrow { align-self: flex-start; margin-bottom: 1rem; }
+.portrait img {
+  display: block; width: 150px; height: 150px; object-fit: cover; border-radius: 28px;
+  border: 3px solid var(--card);
+  box-shadow: 0 0 0 2px rgba(var(--accent-rgb), .6), 0 20px 40px -18px rgba(0, 0, 0, .8);
+  transform: rotate(3deg); transition: transform .4s var(--ease);
+}
+.b-profile:hover .portrait img { transform: rotate(0deg) scale(1.03); }
+.avatar-bot { position: absolute; top: -26px; left: 14px; width: 46px; cursor: pointer; z-index: 1; }
+@media (max-width: 560px) {
+  .portrait, .portrait img { width: 112px; height: 112px; }
+  .avatar-bot { width: 36px; top: -20px; }
+}
+.motto {
+  margin: 0; padding-left: .9rem; border-left: 3px solid var(--accent);
+  font-size: 1.05rem; font-weight: 500; line-height: 1.45; color: var(--text);
+}
+.b-stat { display: flex; flex-direction: column; justify-content: flex-end; gap: .2rem; min-height: 160px; }
+.b-stat strong { font-size: clamp(2.2rem, 4.5vw, 3rem); line-height: 1; letter-spacing: -.03em; color: var(--accent); }
+.b-stat span { color: var(--muted); font-size: .92rem; }
+.b-wide { grid-column: span 2; }
+.b-half { grid-column: span 2; }
+.b-full { grid-column: 1 / -1; }
+.b-card .mini { margin-bottom: .9rem; }
+.chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.chips li {
+  padding: .45rem .85rem; border-radius: 999px; font-size: .9rem;
+  background: var(--card-2); border: 1px solid var(--border); color: var(--text);
+}
+.chips-values li { border-color: rgba(var(--accent-rgb), .35); color: var(--accent); background: rgba(var(--accent-rgb), .08); font-weight: 600; }
+.stack li { font-size: .82rem; padding: .4rem .8rem; }
+@media (max-width: 900px) {
+  .bento { grid-template-columns: repeat(2, 1fr); }
+  .b-profile, .b-half, .b-wide { grid-column: 1 / -1; }
+  .b-profile { grid-row: auto; min-height: 300px; }
+  .b-stat { min-height: 130px; }
 }
